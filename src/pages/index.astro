@@ -1,3 +1,4 @@
+
 ---
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
@@ -7,53 +8,243 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+  <head>
+    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+  </head>
+  <body>
+    <Header />
+
+    <main class="home">
+      <section class="hero">
+        <div class="eyebrow">PERSONAL LOG · PLANET EARTH</div>
+
+        <div class="astronaut" aria-hidden="true">🧑‍🚀</div>
+
+        <h1>BLACKHONG<span class="dot">.</span></h1>
+
+        <p class="tagline">
+          The universe is too vast<br />
+          to live a small life.
+        </p>
+
+        <p class="description">
+          An independent mind exploring freedom,
+          technology, life, and the infinite universe.
+        </p>
+
+        <div class="actions">
+          <a href="/blog/" class="primary">Explore My Essays ↗</a>
+          <a href="/about/" class="secondary">About Me</a>
+        </div>
+      </section>
+
+      <section class="manifesto">
+        <div class="section-label">001 / MY PHILOSOPHY</div>
+        <div class="principles">
+          <div>
+            <span>01</span>
+            <h2>FREEDOM</h2>
+            <p>Own your choices. Live on your terms.</p>
+          </div>
+          <div>
+            <span>02</span>
+            <h2>TECHNOLOGY</h2>
+            <p>Embrace the future. Explore the unknown.</p>
+          </div>
+          <div>
+            <span>03</span>
+            <h2>LIFE</h2>
+            <p>Enjoy today. Build a stronger tomorrow.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
 </html>
+
+<style>
+  :global(html) {
+    background: #08090d;
+    scroll-behavior: smooth;
+  }
+
+  :global(body) {
+    background: #08090d;
+    color: #f4f4f5;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+
+  :global(body > header),
+  :global(body > footer) {
+    background: #08090d;
+    color: #f4f4f5;
+  }
+
+  .home {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hero {
+    min-height: 78vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+    background:
+      radial-gradient(ellipse at 50% 48%,
+        #192039 0%, #0d101b 40%, #08090d 75%);
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image:
+      radial-gradient(1px 1px at 12% 24%, white 99%, transparent),
+      radial-gradient(1px 1px at 78% 16%, white 99%, transparent),
+      radial-gradient(2px 2px at 64% 72%, white 99%, transparent),
+      radial-gradient(1px 1px at 26% 85%, white 99%, transparent),
+      radial-gradient(1px 1px at 88% 62%, white 99%, transparent);
+  }
+
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: #a1a1aa;
+    margin-bottom: 2rem;
+  }
+
+  .astronaut {
+    font-size: 5rem;
+    margin-bottom: 1.2rem;
+    filter: drop-shadow(0 0 40px #6688ff66);
+  }
+
+  h1 {
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    font-weight: 850;
+    letter-spacing: -0.07em;
+    line-height: 1;
+    margin: 0;
+    color: #ffffff;
+  }
+
+  .dot {
+    color: #8b9cff;
+  }
+
+  .tagline {
+    color: #f4f4f5;
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    line-height: 1.35;
+    font-weight: 400;
+    margin: 2rem 0 1rem;
+  }
+
+  .description {
+    max-width: 520px;
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .actions a {
+    padding: 0.9rem 1.5rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    transition: transform 0.2s;
+  }
+
+  .actions a:hover {
+    transform: translateY(-3px);
+  }
+
+  .primary {
+    background: #f4f4f5;
+    color: #08090d;
+  }
+
+  .secondary {
+    color: #f4f4f5;
+    border: 1px solid #52525b;
+  }
+
+  .manifesto {
+    max-width: 1080px;
+    margin: auto;
+    padding: 5rem 1.5rem 7rem;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    color: #8b9cff;
+    letter-spacing: 0.2em;
+    margin-bottom: 3rem;
+  }
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+
+  .principles > div {
+    border-top: 1px solid #3f3f46;
+    padding-top: 1.5rem;
+  }
+
+  .principles span {
+    color: #71717a;
+    font-size: 0.8rem;
+  }
+
+  .principles h2 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    letter-spacing: 0.07em;
+  }
+
+  .principles p {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 650px) {
+    .principles {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .hero {
+      min-height: 70vh;
+    }
+
+    .astronaut {
+      font-size: 4rem;
+    }
+  }
+</style>

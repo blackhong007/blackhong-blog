@@ -1,3 +1,4 @@
+
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
@@ -8,77 +9,306 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'blog'>['data'];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+} = Astro.props;
 ---
 
-<html lang="en">
-	<head>
-		<BaseHead title={title} description={description} />
-		<style>
-			main {
-				width: calc(100% - 2em);
-				max-width: 100%;
-				margin: 0;
-			}
-			.hero-image {
-				width: 100%;
-			}
-			.hero-image img {
-				display: block;
-				margin: 0 auto;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-			}
-			.prose {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: auto;
-				padding: 1em;
-				color: rgb(var(--gray-dark));
-			}
-			.title {
-				margin-bottom: 1em;
-				padding: 1em 0;
-				text-align: center;
-				line-height: 1;
-			}
-			.title h1 {
-				margin: 0 0 0.5em 0;
-			}
-			.date {
-				margin-bottom: 0.5em;
-				color: rgb(var(--gray));
-			}
-			.last-updated-on {
-				font-style: italic;
-			}
-		</style>
-	</head>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title={`${title} | BLACKHONG`} description={description} />
+  </head>
 
-	<body>
-		<Header />
-		<main>
-			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt="" />}
-				</div>
-				<div class="prose">
-					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
-							{updatedDate && (
-								<div class="last-updated-on">
-									Last updated on <FormattedDate date={updatedDate} />
-								</div>
-							)}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
+  <body>
+    <Header />
+
+    <main class="article-page">
+      <article>
+        <header class="article-header">
+          <a href="/blog/" class="back-link">← ALL ESSAYS</a>
+
+          <div class="category">BLACKHONG / ESSAYS</div>
+
+          <h1>{title}</h1>
+
+          <p class="description">{description}</p>
+
+          <div class="metadata">
+            <span>BY BLACK</span>
+            <span class="separator">✦</span>
+            <FormattedDate date={pubDate} />
+          </div>
+
+          {updatedDate && (
+            <div class="updated">
+              Updated <FormattedDate date={updatedDate} />
+            </div>
+          )}
+        </header>
+
+        {heroImage && (
+          <div class="hero-image">
+            <Image
+              src={heroImage}
+              width={1020}
+              height={510}
+              alt=""
+            />
+          </div>
+        )}
+
+        <div class="article-content">
+          <slot />
+        </div>
+
+        <div class="article-end">
+          <span>✦</span>
+          <p>THE UNIVERSE IS TOO VAST TO LIVE A SMALL LIFE.</p>
+          <a href="/blog/">← BACK TO ALL ESSAYS</a>
+        </div>
+      </article>
+    </main>
+
+    <Footer />
+  </body>
 </html>
+
+<style>
+  :global(html) {
+    background: #08090d;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #08090d;
+    color: #e4e4e7;
+    font-family:
+      -apple-system, BlinkMacSystemFont,
+      "PingFang SC", "Noto Sans CJK SC",
+      "Segoe UI", sans-serif;
+  }
+
+  .article-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 1.5rem;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        #151b30 0%,
+        #08090d 45%
+      );
+  }
+
+  article {
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .article-header {
+    padding: 5rem 0 3rem;
+    text-align: center;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-bottom: 4rem;
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: #ffffff;
+  }
+
+  .category {
+    color: #8b9cff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    margin-bottom: 1.5rem;
+  }
+
+  .article-header h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    max-width: 580px;
+    margin: 1.7rem auto 0;
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .metadata {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    color: #85859a;
+    font-size: 0.75rem;
+    letter-spacing: 0.07em;
+  }
+
+  .separator {
+    color: #8b9cff;
+  }
+
+  .updated {
+    margin-top: 0.75rem;
+    color: #71717a;
+    font-size: 0.75rem;
+  }
+
+  .hero-image {
+    margin-bottom: 3rem;
+  }
+
+  .hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+
+  .article-content {
+    padding: 1rem 0 5rem;
+    color: #d4d4d8;
+    font-size: 1.1rem;
+    line-height: 2.1;
+    letter-spacing: 0.012em;
+    overflow-wrap: anywhere;
+  }
+
+  .article-content :global(p) {
+    margin: 0 0 1.6em;
+  }
+
+  .article-content :global(h2) {
+    margin: 2.5em 0 1em;
+    color: #ffffff;
+    font-size: 1.7rem;
+    line-height: 1.45;
+  }
+
+  .article-content :global(h3) {
+    margin: 2em 0 0.8em;
+    color: #ffffff;
+    font-size: 1.35rem;
+  }
+
+  .article-content :global(a) {
+    color: #a5b4fc;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .article-content :global(strong) {
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .article-content :global(blockquote) {
+    margin: 2rem 0;
+    padding: 0.5rem 0 0.5rem 1.5rem;
+    border-left: 3px solid #8b9cff;
+    color: #a1a1aa;
+    font-style: italic;
+  }
+
+  .article-content :global(code) {
+    color: #c4b5fd;
+    background: #171b2b;
+    padding: 0.2em 0.4em;
+    border-radius: 4px;
+    font-size: 0.85em;
+  }
+
+  .article-content :global(pre) {
+    padding: 1.5rem;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    overflow-x: auto;
+  }
+
+  .article-content :global(pre code) {
+    padding: 0;
+    background: transparent;
+  }
+
+  .article-content :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .article-end {
+    padding: 3rem 0 5rem;
+    border-top: 1px solid #27272a;
+    text-align: center;
+  }
+
+  .article-end span {
+    color: #8b9cff;
+    font-size: 1.5rem;
+  }
+
+  .article-end p {
+    margin: 1.5rem 0;
+    color: #71717a;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+
+  .article-end a {
+    color: #a1a1aa;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+  }
+
+  .article-end a:hover {
+    color: #ffffff;
+  }
+
+  @media (max-width: 650px) {
+    .article-page {
+      padding: 0 1.25rem;
+    }
+
+    .article-header {
+      padding: 3rem 0 2rem;
+    }
+
+    .back-link {
+      margin-bottom: 2.5rem;
+    }
+
+    .article-content {
+      font-size: 1.02rem;
+      line-height: 2;
+    }
+
+    .metadata {
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+  }
+</style>

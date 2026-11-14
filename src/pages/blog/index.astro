@@ -1,112 +1,322 @@
+
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
 import Footer from '../../components/Footer.astro';
-import FormattedDate from '../../components/FormattedDate.astro';
 import Header from '../../components/Header.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 
 const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+
+const formatDate = (date: Date) =>
+  new Intl.DateTimeFormat('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:first-child {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:first-child img {
-				width: 100%;
-			}
-			ul li:first-child .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-				border-radius: 12px;
-			}
-			ul li a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: rgb(var(--black));
-				line-height: 1;
-			}
-			.date {
-				margin: 0;
-				color: rgb(var(--gray));
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: rgb(var(--accent));
-			}
-			ul a:hover img {
-				box-shadow: var(--box-shadow);
-			}
-			@media (max-width: 720px) {
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:first-child {
-					margin-bottom: 0;
-				}
-				ul li:first-child .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section>
-				<ul>
-					{posts.map((post) => (
-						<li>
-							<a href={`/blog/${post.id}/`}>
-								{post.data.heroImage && (
-									<Image width={720} height={360} src={post.data.heroImage} alt="" />
-								)}
-								<h4 class="title">{post.data.title}</h4>
-								<p class="date">
-									<FormattedDate date={post.data.pubDate} />
-								</p>
-							</a>
-						</li>
-					))}
-				</ul>
-			</section>
-		</main>
-		<Footer />
-	</body>
+<html lang="zh-CN">
+  <head>
+    <BaseHead
+      title="Essays | BLACKHONG"
+      description="Thoughts on freedom, technology, wealth, and the art of living."
+    />
+  </head>
+
+  <body>
+    <Header />
+
+    <main class="archive">
+      <section class="intro">
+        <p class="eyebrow">THE ARCHIVE / BLACKHONG</p>
+
+        <h1>Ideas Without Borders<span>.</span></h1>
+
+        <p class="subtitle">
+          Essays on freedom, technology, wealth,
+          and the art of living.
+        </p>
+
+        <div class="archive-count">
+          <span class="line"></span>
+          <span>{String(posts.length).padStart(2, '0')} TRANSMISSIONS</span>
+        </div>
+      </section>
+
+      <section class="articles" aria-label="All essays">
+        {posts.map((post, index) => (
+          <article class="essay">
+            <a href={`/blog/${post.id}/`} class="essay-link">
+              <div class="essay-number">
+                {String(index + 1).padStart(2, '0')}
+              </div>
+
+              <div class="essay-info">
+                <div class="essay-meta">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                  <span class="meta-dot">✦</span>
+                  <span>ESSAY</span>
+                </div>
+
+                <h2>{post.data.title}</h2>
+
+                <p class="essay-description">
+                  {post.data.description}
+                </p>
+
+                <span class="read-more">
+                  READ ESSAY <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+
+              <span class="essay-arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+
+        {posts.length === 0 && (
+          <p class="empty">The first transmission is coming soon.</p>
+        )}
+      </section>
+
+      <div class="archive-ending">
+        <span>✦</span>
+        <p>STAY CURIOUS. STAY FREE.</p>
+      </div>
+    </main>
+
+    <Footer />
+  </body>
 </html>
+
+<style>
+  :global(html) {
+    background: #08090d;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #08090d;
+    color: #e4e4e7;
+    font-family:
+      -apple-system, BlinkMacSystemFont,
+      "PingFang SC", "Segoe UI", sans-serif;
+  }
+
+  .archive {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 1.5rem;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        #17203a 0%,
+        #08090d 44%
+      );
+  }
+
+  .intro {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 7rem 0 4rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 1.5rem;
+    color: #8b9cff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+
+  h1 {
+    max-width: 900px;
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(2.8rem, 7vw, 5.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.055em;
+  }
+
+  h1 span {
+    color: #8b9cff;
+  }
+
+  .subtitle {
+    max-width: 600px;
+    margin: 1.6rem 0 4rem;
+    color: #a1a1aa;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  .archive-count {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #85859a;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+  }
+
+  .line {
+    display: block;
+    width: 34px;
+    height: 1px;
+    background: #8b9cff;
+  }
+
+  .articles {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-top: 1px solid #303344;
+  }
+
+  .essay {
+    margin: 0;
+    border-bottom: 1px solid #303344;
+  }
+
+  .essay-link {
+    display: grid;
+    grid-template-columns: 65px minmax(0, 1fr) 35px;
+    gap: 1.5rem;
+    align-items: start;
+    padding: 2.5rem 0;
+    color: inherit;
+    text-decoration: none;
+    transition: padding 0.25s ease;
+  }
+
+  .essay-link:hover {
+    padding-left: 0.6rem;
+  }
+
+  .essay-number {
+    padding-top: 0.4rem;
+    color: #71717a;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .essay-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    color: #85859a;
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  .meta-dot {
+    color: #8b9cff;
+  }
+
+  .essay h2 {
+    margin: 0.8rem 0;
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 650;
+    line-height: 1.4;
+    letter-spacing: -0.025em;
+    transition: color 0.2s ease;
+  }
+
+  .essay-link:hover h2 {
+    color: #a5b4fc;
+  }
+
+  .essay-description {
+    max-width: 680px;
+    margin: 0 0 1.4rem;
+    color: #a1a1aa;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  .read-more {
+    color: #8b9cff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+  }
+
+  .essay-arrow {
+    color: #71717a;
+    font-size: 1.5rem;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .essay-link:hover .essay-arrow {
+    color: #a5b4fc;
+    transform: translate(3px, -3px);
+  }
+
+  .empty {
+    padding: 4rem 0;
+    color: #a1a1aa;
+  }
+
+  .archive-ending {
+    padding: 5rem 0 7rem;
+    text-align: center;
+  }
+
+  .archive-ending span {
+    color: #8b9cff;
+    font-size: 1.5rem;
+  }
+
+  .archive-ending p {
+    margin-top: 1rem;
+    color: #71717a;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+  }
+
+  @media (max-width: 650px) {
+    .archive {
+      padding: 0 1.25rem;
+    }
+
+    .intro {
+      padding: 4.5rem 0 3rem;
+    }
+
+    .subtitle {
+      margin-bottom: 3rem;
+      font-size: 1rem;
+    }
+
+    .essay-link {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 0.8rem;
+      padding: 2rem 0;
+    }
+
+    .essay-arrow {
+      display: none;
+    }
+
+    .essay h2 {
+      font-size: 1.5rem;
+    }
+
+    .archive-ending {
+      padding: 4rem 0;
+    }
+  }
+</style>

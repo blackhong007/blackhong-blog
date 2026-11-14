@@ -1,63 +1,330 @@
+
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead
+      title="About | BLACKHONG"
+      description="An independent mind exploring freedom, technology, strength, and the infinite universe."
+    />
+  </head>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+  <body>
+    <Header />
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+    <main class="about-page">
+      <section class="intro">
+        <p class="eyebrow">PERSONAL LOG / 001</p>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+        <div class="astronaut" aria-hidden="true">🧑‍🚀</div>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+        <h1>
+          I AM <span>BLACK.</span>
+        </h1>
+
+        <p class="lead">
+          A free mind on a small planet,<br />
+          exploring an infinite universe.
+        </p>
+
+        <p class="description">
+          I believe in individual freedom, technological progress,
+          physical strength, and the courage to live life
+          on my own terms.
+        </p>
+      </section>
+
+      <section class="philosophy">
+        <div class="section-heading">
+          <span>001 / THE PHILOSOPHY</span>
+          <h2>What I Believe.</h2>
+        </div>
+
+        <div class="beliefs">
+          <div class="belief">
+            <span class="number">01</span>
+            <div>
+              <h3>FREEDOM ABOVE ALL.</h3>
+              <p>
+                Life belongs to the individual. I believe in the
+                freedom to choose, to explore, to make mistakes,
+                and to live without surrendering my future
+                to someone else's expectations.
+              </p>
+            </div>
+          </div>
+
+          <div class="belief">
+            <span class="number">02</span>
+            <div>
+              <h3>TECHNOLOGY IS LIBERATION.</h3>
+              <p>
+                I am a technological optimist. I believe
+                artificial intelligence can expand human
+                capabilities and make extraordinary opportunities
+                accessible to more people.
+              </p>
+            </div>
+          </div>
+
+          <div class="belief">
+            <span class="number">03</span>
+            <div>
+              <h3>STRENGTH IS WEALTH.</h3>
+              <p>
+                A strong body is a form of wealth.
+                Muscles, energy, and endurance enrich
+                our ability to experience life.
+                I believe in earning strength through effort.
+              </p>
+            </div>
+          </div>
+
+          <div class="belief">
+            <span class="number">04</span>
+            <div>
+              <h3>THE WORLD IS HOME.</h3>
+              <p>
+                I value mobility over unnecessary attachment.
+                I want the freedom to live wherever
+                opportunity, curiosity, and adventure take me.
+                A citizen of the world, and perhaps one day,
+                the cosmos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="manifesto">
+        <p class="eyebrow">002 / THE MANIFESTO</p>
+
+        <blockquote>
+          "The universe is too vast<br />
+          to live a small life."
+        </blockquote>
+
+        <p>
+          Enjoy today. Build tomorrow.<br />
+          Stay curious. Stay strong. Stay free.
+        </p>
+
+        <a href="/blog/" class="explore-link">
+          EXPLORE MY ESSAYS ↗
+        </a>
+      </section>
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  :global(html) {
+    background: #08090d;
+  }
+
+  :global(body) {
+    margin: 0;
+    background: #08090d;
+    color: #e4e4e7;
+    font-family:
+      -apple-system, BlinkMacSystemFont,
+      "Segoe UI", sans-serif;
+  }
+
+  .about-page {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0 1.5rem;
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        #19223d 0%,
+        #08090d 48%
+      );
+  }
+
+  .intro {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 7rem 0 9rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: #8b9cff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+  }
+
+  .astronaut {
+    margin: 3rem 0 2rem;
+    font-size: 5rem;
+    filter: drop-shadow(0 0 35px #8b9cff66);
+  }
+
+  h1 {
+    margin: 0;
+    color: #ffffff;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 850;
+    letter-spacing: -0.07em;
+    line-height: 1.1;
+  }
+
+  h1 span {
+    color: #8b9cff;
+  }
+
+  .lead {
+    margin: 2rem auto;
+    color: #ffffff;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .description {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #a1a1aa;
+    font-size: 1.05rem;
+    line-height: 1.9;
+  }
+
+  .philosophy {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 5rem 0 9rem;
+    border-top: 1px solid #303344;
+  }
+
+  .section-heading span {
+    color: #8b9cff;
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+  }
+
+  .section-heading h2 {
+    margin: 1.2rem 0 4rem;
+    color: #ffffff;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: -0.05em;
+  }
+
+  .beliefs {
+    display: grid;
+    gap: 0;
+  }
+
+  .belief {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid #303344;
+  }
+
+  .number {
+    color: #8b9cff;
+    font-size: 0.85rem;
+  }
+
+  .belief h3 {
+    margin: 0 0 1rem;
+    color: #ffffff;
+    font-size: 1.5rem;
+    letter-spacing: 0.04em;
+  }
+
+  .belief p {
+    max-width: 650px;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .manifesto {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 7rem 0 10rem;
+    border-top: 1px solid #303344;
+    text-align: center;
+  }
+
+  .manifesto blockquote {
+    margin: 3rem auto;
+    padding: 0;
+    border: none;
+    color: #ffffff;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 600;
+    font-style: normal;
+    line-height: 1.4;
+    letter-spacing: -0.05em;
+  }
+
+  .manifesto > p:not(.eyebrow) {
+    color: #a1a1aa;
+    font-size: 1.1rem;
+    line-height: 2;
+  }
+
+  .explore-link {
+    display: inline-block;
+    margin-top: 3rem;
+    padding: 1rem 1.8rem;
+    border: 1px solid #8b9cff;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+
+  .explore-link:hover {
+    background: #8b9cff;
+    color: #08090d;
+  }
+
+  @media (max-width: 650px) {
+    .intro {
+      padding: 4rem 0 6rem;
+    }
+
+    .astronaut {
+      font-size: 4rem;
+    }
+
+    .philosophy {
+      padding: 4rem 0 6rem;
+    }
+
+    .belief {
+      grid-template-columns: 35px 1fr;
+      gap: 1rem;
+    }
+
+    .belief h3 {
+      font-size: 1.15rem;
+    }
+
+    .manifesto {
+      padding: 5rem 0 7rem;
+    }
+  }
+</style>
