@@ -46,3 +46,5 @@ tags: ['身体富裕', '健身', '个人哲学', 'AGI']
 **20 多岁的年纪正是我的黄金年代，必须给我狠狠地存肌肉。**
 
 **没读过《身体富裕论》的人，我不和你讲话。**
+
+> The universe is too vast to live a small life.
