@@ -15,7 +15,7 @@ const savedKey = 'saved:' + path;
 function syncSave() {
   const saved = !!localStorage.getItem(savedKey);
   save.setAttribute('aria-pressed', saved);
-  save.querySelector('span').textContent = saved ? '已收藏' : '收藏';
+  save.querySelector('span').textContent = saved ? 'Saved' : 'Save';
 }
 window.addEventListener('pageshow', syncSave);
 window.addEventListener('storage', syncSave);
@@ -24,14 +24,14 @@ save.onclick = () => {
     if (localStorage.getItem(savedKey)) localStorage.removeItem(savedKey);
     else localStorage.setItem(savedKey, '1');
     syncSave();
-    notice(localStorage.getItem(savedKey) ? '已保存到「Blog → 我的收藏」' : '已取消收藏');
-  } catch { notice('浏览器未允许本地存储'); }
+    notice(localStorage.getItem(savedKey) ? 'Saved to Blog → Saved essays.' : 'Removed from saved essays.');
+  } catch { notice('Enable local storage to save essays.'); }
 };
 async function copy() {
   try {
     await navigator.clipboard.writeText(link);
-    notice('文章链接已复制');
-  } catch { window.prompt('复制文章链接',link); }
+    notice('Link copied.');
+  } catch { window.prompt('Copy link',link); }
 }
 get('#copy-post').onclick = copy;
 get('#share-post').onclick = async () => {
@@ -44,7 +44,7 @@ let state, hot = false, parent = 0, photo, preview;
 function setReply(id) {
   parent = id;
   reply.hidden = !id;
-  reply.querySelector('span').textContent = '回复 #' + id;
+  reply.querySelector('span').textContent = 'Replying to #' + id;
   if (preview) togglePreview();
   input.focus();
 }
@@ -54,11 +54,11 @@ function togglePreview() {
     preview.remove();
     preview = null;
   } else {
-    preview = markdown(input.value || '还没有内容');
+    preview = markdown(input.value || 'Nothing to preview yet.');
     input.after(preview);
   }
   input.hidden = !!preview;
-  get('#preview-toggle').textContent = preview ? '编辑' : '预览';
+  get('#preview-toggle').textContent = preview ? 'Edit' : 'Preview';
 }
 get('#preview-toggle').onclick = togglePreview;
 const file = get('[type=file]');
@@ -94,7 +94,7 @@ file.onchange = async () => {
     get('#attachment img').src = src;
     get('#attachment').hidden = false;
     notice('');
-  } catch { notice('请选用较小的 JPG、PNG 或 WebP 图片（原图最多 10 MB，压缩后最多 500 KB）'); }
+  } catch { notice('Choose a smaller JPG, PNG, or WebP image (up to 10 MB before compression and 500 KB after).'); }
   finally { submit.disabled = get('#attach').disabled = false; }
 };
 form.onsubmit = async event => {
@@ -133,7 +133,7 @@ function votesFor(id) {
       } catch (error) { window.alert(error.message); }
       finally { voting = false; }
     });
-    control.title = up ? '点赞' : '点踩';
+    control.title = up ? 'Like' : 'Dislike';
     control.setAttribute('aria-label',control.title);
     control.setAttribute('aria-pressed',active);
     control.innerHTML = '<svg aria-hidden="true"><use href="#thumb"/></svg>';
@@ -145,11 +145,11 @@ function votesFor(id) {
 }
 
 function render() {
-  get('#reads').textContent = state.views.toLocaleString()+' 阅读';
+  get('#reads').textContent = state.views.toLocaleString('en-US') + (state.views === 1 ? ' view' : ' views');
   get('#post-votes').replaceChildren(votesFor(0));
   get('#count').textContent = state.comments.filter(c=>!c.deleted).length;
   form.hidden = false;
-  submit.textContent = state.owner ? '以博主身份发布' : '匿名发布';
+  submit.textContent = state.owner ? 'Post as Black' : 'Post anonymously';
   get('#notify').hidden = !state.mailing;
   get('#hot').setAttribute('aria-pressed', hot);
   get('#new').setAttribute('aria-pressed', !hot);
@@ -165,27 +165,27 @@ function render() {
     const card = element('div',null,'comment');
     card.id = 'comment-'+item.id;
     const meta = element('div',null,'bar');
-    meta.append(element('strong', item.author ? 'Black · 博主' : '匿名读者'), '#'+item.id);
-    if (item.pinned) meta.append(element('b','置顶'));
-    meta.append(element('time',new Date(item.created*1000).toLocaleString('zh-CN',{dateStyle:'medium',timeStyle:'short'})));
+    meta.append(element('strong', item.author ? 'Black · Author' : 'Anonymous'), '#'+item.id);
+    if (item.pinned) meta.append(element('b','Pinned'));
+    meta.append(element('time',new Date(item.created*1000).toLocaleString('en-US',{dateStyle:'medium',timeStyle:'short'})));
     card.append(meta);
     if (item.parent) {
       const original = byId.get(item.parent);
       if (original && !original.deleted) {
-        const anchor = element('a','回复 #'+original.id+' · '+original.body.slice(0,60),'context');
+        const anchor = element('a','In reply to #'+original.id+' · '+original.body.slice(0,60),'context');
         anchor.href = '#comment-'+original.id;
         card.append(anchor);
-      } else card.append(element('div','原评论已删除','context'));
+      } else card.append(element('div','The original comment was deleted.','context'));
     }
     card.append(markdown(item.body));
     if (item.photo) card.append(photoLink(item.id));
     const tools = votesFor(item.id);
-    tools.append(button('回复',()=>setReply(item.id)));
+    tools.append(button('Reply',()=>setReply(item.id)));
     card.append(tools);
     fragment.append(card);
   }
   threads.replaceChildren(fragment);
-  if (!items.length) threads.textContent = '还没有评论，来聊聊你的看法吧。';
+  if (!items.length) threads.textContent = 'No comments yet. Be the first to comment.';
 }
 get('#hot').onclick = () => { if (state) { hot = true; render(); } };
 get('#new').onclick = () => { if (state) { hot = false; render(); } };
@@ -196,7 +196,7 @@ async function load(action='read', anchor='') {
     render();
     if (/^#comment-\d+$/.test(anchor)) document.querySelector(anchor)?.scrollIntoView({block:'center'});
   } catch (error) {
-    threads.replaceChildren(error.message+' ',button('重试',()=>load(action,anchor)));
+    threads.replaceChildren(error.message+' ',button('Retry',()=>load(action,anchor)));
   }
 }
 load('visit',location.hash);

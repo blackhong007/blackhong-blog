@@ -4,7 +4,7 @@ export async function api(action, data = {}) {
   });
   const result = await response.json().catch(() => null);
   if (!result || !response.ok) {
-    const error = new Error(result?.error || '互动服务暂时不可用');
+    const error = new Error(result?.error || 'Comments and reactions are temporarily unavailable.');
     error.status = response.status;
     throw error;
   }
@@ -32,7 +32,7 @@ export function photoLink(id) {
   link.rel = 'noopener';
   const image = element('img');
   image.src = link.href;
-  image.alt = '评论配图';
+  image.alt = 'Comment image';
   image.loading = 'lazy';
   link.append(image);
   return link;

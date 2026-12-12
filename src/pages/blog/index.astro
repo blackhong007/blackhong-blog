@@ -47,8 +47,8 @@ const formatDate = (date: Date) =>
         </div>
       </section>
 
-      <details class="saved">
-        <summary>我的收藏 · <span id="saved-count">0</span></summary>
+      <details class="saved" lang="en">
+        <summary>Saved essays · <span id="saved-count">0</span></summary>
         <div id="saved-list"></div>
       </details>
       <section class="articles" aria-label="All essays">
@@ -336,7 +336,7 @@ const formatDate = (date: Date) =>
       list.append(item);
     }
     document.querySelector('#saved-count')!.textContent = String(list.childElementCount);
-    if (!list.childElementCount) list.textContent = '在文章末尾点击收藏，即可保存到此浏览器。';
+    if (!list.childElementCount) list.textContent = 'Select Save at the end of an essay to keep it in this browser.';
   }
   window.addEventListener('pageshow', saved);
   window.addEventListener('storage', saved);

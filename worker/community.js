@@ -1,6 +1,6 @@
 const hex = bytes => Array.from(new Uint8Array(bytes), n => n.toString(16).padStart(2,'0')).join('');
 const hash = async text => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)));
-function check(ok, message = '请求无效', status = 400) {
+function check(ok, message = 'Invalid request.', status = 400) {
   if (!ok) throw Response.json({ error: message }, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
@@ -19,7 +19,7 @@ export async function handle(request, env, ctx, essays) {
   } catch (error) {
     if (error instanceof Response) return error;
     console.error('Community request failed', error.name);
-    return Response.json({ error: '服务暂时不可用，请稍后重试' }, { status: 500 });
+    return Response.json({ error: 'Service temporarily unavailable. Please try again later.' }, { status: 500 });
   }
 }
 
@@ -39,7 +39,7 @@ async function route(request, env, ctx, essays) {
 
   if (request.method === 'GET' && /^photo\/\d+$/.test(action)) {
     const photo = await sql('SELECT jpeg FROM photos WHERE id=?', Number(action.split('/')[1])).first();
-    check(photo, '图片不存在', 404);
+    check(photo, 'Image not found.', 404);
     headers.set('Content-Type','image/jpeg');
     headers.set('X-Content-Type-Options','nosniff');
     headers.set('Content-Security-Policy',"default-src 'none'; sandbox");
@@ -47,7 +47,7 @@ async function route(request, env, ctx, essays) {
   }
 
   check(request.method === 'POST' && request.headers.get('Origin') === url.origin &&
-    request.headers.get('Content-Type') === 'application/json', '请求来源无效', 403);
+    request.headers.get('Content-Type') === 'application/json', 'Invalid request origin.', 403);
   const stream = request.body?.getReader();
   check(stream);
   const decoder = new TextDecoder();
@@ -56,7 +56,7 @@ async function route(request, env, ctx, essays) {
     const { done, value } = await stream.read();
     if (done) break;
     size += value.byteLength;
-    check(size <= 800000, '请求过大', 413);
+    check(size <= 800000, 'Request too large.', 413);
     raw += decoder.decode(value, {stream:true});
   }
   let data;
@@ -68,7 +68,7 @@ async function route(request, env, ctx, essays) {
   async function limit(key, count, seconds) {
     const bucket = await hash(key + ':' + Math.floor(now/seconds));
     const result = await sql('INSERT INTO limits VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET hits=hits+1 RETURNING hits', bucket, now+seconds).first();
-    check(result.hits <= count, '操作频繁，请稍后再试', 429);
+    check(result.hits <= count, 'Too many requests. Please try again later.', 429);
     if (Math.random()<0.05) await sql('DELETE FROM limits WHERE expires<?',now).run();
   }
   const ip = request.headers.get('CF-Connecting-IP') || 'local';
@@ -93,7 +93,7 @@ async function route(request, env, ctx, essays) {
     const updated = await sql(data.confirm === true
       ? 'UPDATE comments SET confirmed=1 WHERE token=? RETURNING id'
       : 'UPDATE comments SET email=NULL,token=NULL,confirmed=0 WHERE token=? RETURNING id', data.token).first();
-    check(updated,'链接已失效');
+    check(updated,'This link is no longer valid.');
     return json({});
   }
   if (action === 'dashboard' || action === 'moderate') {
@@ -128,10 +128,10 @@ async function route(request, env, ctx, essays) {
   }
 
   const essay = essays.find(post => post.path === path);
-  check(essay || (action === 'visit' && ['/', '/about/', '/blog/'].includes(path)), '未知页面',404);
+  check(essay || (action === 'visit' && ['/', '/about/', '/blog/'].includes(path)), 'Page not found.',404);
   let key = cookie('reader');
   if (!/^[a-f0-9-]{36}$/.test(key || '')) {
-    check(action === 'visit','请允许 Cookie 后刷新页面');
+    check(action === 'visit','Enable cookies and refresh the page.');
     key = crypto.randomUUID();
     set('reader',key,31536000);
   }
@@ -146,10 +146,10 @@ async function route(request, env, ctx, essays) {
     if (!essay) return json({});
   }
   if (action === 'vote' || action === 'comment') {
-    check(owner || !await sql('SELECT 1 FROM bans WHERE visitor=?',visitor).first(),'此访客已被禁止互动',403);
+    check(owner || !await sql('SELECT 1 FROM bans WHERE visitor=?',visitor).first(),'This browser is blocked from commenting and voting.',403);
     check(Number.isSafeInteger(id) && id>=0);
     const parent = id && await sql('SELECT visitor,email,confirmed,token FROM comments WHERE path=? AND id=? AND deleted=0',path,id).first();
-    check(!id || parent,'评论已删除',404);
+    check(!id || parent,'This comment has been deleted.',404);
     if (action === 'vote') {
       await limit('vote'+ip,100,60);
       check([-1,0,1].includes(data.value));
@@ -159,17 +159,17 @@ async function route(request, env, ctx, essays) {
     }
     await limit('post'+ip,8,60);
     const { body, photo, email } = data;
-    check(typeof body==='string' && body.trim() && body.length<=4000,'请填写 1–4000 字的评论');
+    check(typeof body==='string' && body.trim() && body.length<=4000,'Enter a comment between 1 and 4,000 characters.');
     let jpeg;
     if (photo) {
-      check(typeof photo==='string' && photo.length<=700000 && /^\/9j\/[A-Za-z0-9+/]+=*$/.test(photo),'图片格式或大小不符');
+      check(typeof photo==='string' && photo.length<=700000 && /^\/9j\/[A-Za-z0-9+/]+=*$/.test(photo),'Unsupported image format or size.');
       jpeg = Uint8Array.from(atob(photo),char=>char.charCodeAt(0));
-      check(jpeg.length<=512000 && jpeg.at(-2)===255 && jpeg.at(-1)===217,'图片无效');
+      check(jpeg.length<=512000 && jpeg.at(-2)===255 && jpeg.at(-1)===217,'Invalid image.');
       await limit('photo'+ip,15,3600);
     }
     const token = email ? crypto.randomUUID() : null;
     if (email) {
-      check(mailing && typeof email==='string' && email.length<=254 && /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(email),'请检查邮箱地址');
+      check(mailing && typeof email==='string' && email.length<=254 && /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(email),'Check your email address.');
       await limit('mail'+email.toLowerCase(),3,3600);
     }
     const writes = [sql('INSERT INTO comments(path,visitor,author,parent,body,email,token) VALUES(?,?,?,?,?,?,?) RETURNING id',
@@ -180,17 +180,17 @@ async function route(request, env, ctx, essays) {
     const created = results[0].id;
     const link = token => site+'/subscription/#'+token;
     if (mailing && parent?.confirmed && visitor!==parent.visitor) {
-      ctx.waitUntil(mail(env,parent.email,'BLACKHONG · 你的评论收到了回复',
-        '查看回复 '+site+path+'#comment-'+created+'\n\n取消订阅 '+link(parent.token))
+      ctx.waitUntil(mail(env,parent.email,'BLACKHONG · Someone replied to your comment',
+        'View reply '+site+path+'#comment-'+created+'\n\nUnsubscribe '+link(parent.token))
         .catch(() => console.error('Reply mail failed')));
     }
-    let notice = '已发布';
+    let notice = 'Comment posted.';
     if (email) {
       try {
-        await mail(env,email,'BLACKHONG · 确认订阅回复','点击链接确认接收这条评论的回复提醒。如非本人操作，请忽略。\n'+link(token));
-        notice = '已发布，请查收订阅确认邮件';
+        await mail(env,email,'BLACKHONG · Confirm reply notifications','Follow this link to get email notifications for replies to your comment. If you didn’t request this, ignore this email.\n'+link(token));
+        notice = 'Comment posted. Check your email to confirm reply notifications.';
       } catch {
-        notice = '已发布，确认邮件发送失败';
+        notice = 'Comment posted, but the confirmation email could not be sent.';
       }
     }
     return json({ created, notice });

@@ -1,7 +1,7 @@
 ---
 import '../styles/community.css';
 ---
-<section class="community" id="discussion" aria-label="文章互动">
+<section class="community" id="discussion" lang="en" aria-label="Article reactions and comments">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="thumb" viewBox="0 0 24 24"><path d="M7 10v11H3V10h4l5-8c2 0 3 1 3 3l-1 4h5a2 2 0 0 1 2 2.5l-2 8A2 2 0 0 1 17 21H7"/></symbol>
     <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z"/></symbol>
@@ -12,40 +12,40 @@ import '../styles/community.css';
     <div id="post-votes" class="bar"></div>
     <span id="reads"></span>
     <span class="grow"></span>
-    <button id="save" title="收藏到此浏览器" aria-label="收藏"><svg><use href="#bookmark"/></svg><span>收藏</span></button>
-    <button id="share-post" title="分享" aria-label="分享"><svg><use href="#share"/></svg><span>分享</span></button>
-    <button id="copy-post" title="复制链接" aria-label="复制链接"><svg><use href="#copy"/></svg></button>
+    <button id="save" title="Save in this browser" aria-label="Save"><svg><use href="#bookmark"/></svg><span>Save</span></button>
+    <button id="share-post" title="Share" aria-label="Share"><svg><use href="#share"/></svg><span>Share</span></button>
+    <button id="copy-post" title="Copy link" aria-label="Copy link"><svg><use href="#copy"/></svg></button>
   </div>
   <div class="bar heading">
-    <h2>评论 <small id="count"></small></h2>
+    <h2>Comments <small id="count"></small></h2>
     <span class="grow"></span>
-    <button id="new" aria-pressed="true">最新</button>
-    <button id="hot" aria-pressed="false">最热</button>
+    <button id="new" aria-pressed="true">Newest</button>
+    <button id="hot" aria-pressed="false">Top</button>
   </div>
   <form id="composer" hidden>
-    <div id="replying" hidden><span></span> <button type="button">取消回复</button></div>
-    <textarea required maxlength="4000" rows="4" aria-label="评论内容" placeholder="写下你的想法…"></textarea>
+    <div id="replying" hidden><span></span> <button type="button">Cancel reply</button></div>
+    <textarea required maxlength="4000" rows="4" aria-label="Comment" placeholder="Share your thoughts…"></textarea>
     <div class="bar">
-      <button type="button" id="attach">＋ 图片</button>
+      <button type="button" id="attach">Add image</button>
       <input type="file" accept="image/jpeg,image/png,image/webp" hidden />
-      <button type="button" id="preview-toggle">预览</button>
+      <button type="button" id="preview-toggle">Preview</button>
       <span class="grow"></span>
-      <button class="primary" type="submit">匿名发布</button>
+      <button class="primary" type="submit">Post anonymously</button>
     </div>
-    <div id="attachment" hidden><img alt="待上传图片" /><button type="button">移除</button></div>
+    <div id="attachment" hidden><img alt="Image preview" /><button type="button">Remove</button></div>
     <details>
-      <summary>Markdown 语法</summary>
-      <p>**粗体**　*斜体*　[链接](https://…)　`行内代码`</p>
-      <p>用 &gt; 开头引用文字，用单独一行的 ``` 包围代码块。</p>
+      <summary>Markdown help</summary>
+      <p>**bold** · *italic* · [link](https://…) · `inline code`</p>
+      <p>Start a quote with &gt;. For a code block, put ``` on a separate line before and after the code.</p>
     </details>
     <details id="notify" hidden>
-      <summary>有回复时邮件通知我</summary>
-      <input type="email" placeholder="邮箱（选填，不公开）" aria-label="回复通知邮箱" maxlength="254"/>
-      <p>填写后将通过 Resend 发送确认邮件。仅用于本条评论的回复提醒，可随时退订。</p>
+      <summary>Email me about replies</summary>
+      <input type="email" placeholder="Email address (optional, private)" aria-label="Email address for reply notifications" maxlength="254"/>
+      <p>We’ll send a confirmation email via Resend. Your address is only used for replies to this comment. Unsubscribe anytime.</p>
     </details>
   </form>
   <div id="notice" role="status"></div>
-  <div id="threads">正在加载评论…</div>
+  <div id="threads">Loading comments…</div>
 </section>
 <script>
   import '../scripts/community.js';

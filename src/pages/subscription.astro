@@ -1,11 +1,11 @@
 ---
 import PrivatePage from '../layouts/PrivatePage.astro';
 ---
-<PrivatePage title="回复邮件通知">
-  <p>确认后，当有人回复这条评论时，你会收到邮件提醒。</p>
+<PrivatePage lang="en" title="Reply notifications">
+  <p>Confirm your subscription to get an email when someone replies to this comment.</p>
   <div class="bar">
-    <button class="primary">确认订阅</button>
-    <button>取消订阅并删除邮箱</button>
+    <button class="primary">Confirm subscription</button>
+    <button>Unsubscribe and delete my email address</button>
   </div>
 </PrivatePage>
 <script>
@@ -17,7 +17,7 @@ import PrivatePage from '../layouts/PrivatePage.astro';
     control.addEventListener('click', async () => {
       try {
         await api('subscription', { token, confirm: index === 0 });
-        status.textContent = index === 0 ? '订阅成功' : '已退订并删除邮箱';
+        status.textContent = index === 0 ? 'You’re subscribed to replies.' : 'You’ve unsubscribed and your email address has been deleted.';
         if (index) control.parentElement!.hidden = true;
       } catch (error) { status.textContent = (error as Error).message; }
     });

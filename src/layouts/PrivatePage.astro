@@ -2,10 +2,10 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import '../styles/community.css';
-const { title } = Astro.props;
+const { title, lang = 'zh-CN' } = Astro.props;
 ---
 <!doctype html>
-<html lang="zh-CN">
+<html lang={lang}>
   <head>
     <BaseHead title={title + ' | BLACKHONG'} description={title} />
     <meta name="robots" content="noindex,nofollow" />
