@@ -1,0 +1,27 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import '../styles/community.css';
+const { title } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <BaseHead title={title + ' | BLACKHONG'} description={title} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+  </head>
+  <body>
+    <Header />
+    <main class="community">
+      <h1>{title}</h1>
+      <p role="status" id="status"></p>
+      <slot />
+    </main>
+  </body>
+</html>
+<style>
+  body { background: #08090d; min-height: 100vh; margin: 0; }
+  main { padding-top: 4rem; }
+  h1 { font-size: 2rem; }
+</style>

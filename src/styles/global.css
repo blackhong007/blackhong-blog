@@ -4,7 +4,19 @@
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 
+@font-face {
+  font-family: Atkinson;
+  src: url('../assets/fonts/atkinson-regular.woff') format('woff');
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url('../assets/fonts/atkinson-bold.woff') format('woff');
+  font-weight: 700;
+  font-display: swap;
+}
 :root {
+  --font-atkinson: Atkinson, sans-serif;
 	--accent: #2337ff;
 	--accent-dark: #000d8a;
 	--black: 15, 18, 25;

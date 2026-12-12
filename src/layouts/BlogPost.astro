@@ -1,5 +1,6 @@
 
 ---
+import Community from '../components/Community.astro';
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
@@ -65,6 +66,8 @@ const {
         <div class="article-content">
           <slot />
         </div>
+
+        <Community />
 
         <div class="article-end">
           <span>✦</span>

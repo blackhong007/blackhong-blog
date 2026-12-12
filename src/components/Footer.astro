@@ -172,3 +172,11 @@ const year = new Date().getFullYear();
     }
   }
 </style>
+
+<script>
+  import { api } from '../scripts/api.js';
+  if (!document.querySelector('#discussion')) {
+    const path = location.pathname.replace(/\/?$/, '/');
+    api('visit', { path }).catch(() => {});
+  }
+</script>

@@ -1,0 +1,51 @@
+.community {
+  color: #a7a7b2;
+  font: 14px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  padding-bottom: 3rem;
+  overflow-wrap: anywhere;
+  color-scheme: dark;
+}
+.community [hidden] { display: none; }
+.community .bar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; }
+.community .grow { flex: 1; }
+.community .actions { border-block: 1px solid #303139; padding: .8rem 0; }
+.community button, .community summary {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: .45rem .25rem;
+}
+.community button { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; }
+.community button:disabled { opacity: .45; }
+.community button:hover, .community [aria-pressed=true], .community strong,
+.community b, .community a, .community h2, .community h1 { color: #fafafa; }
+.community svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.community [aria-pressed=true] svg { fill: currentColor; }
+.community .down svg { transform: rotate(180deg); }
+.community .heading { margin: 2.5rem 0 1rem; }
+.community h2 { font-size: 1.35rem; margin: 0; }
+.community small { color: #aaa; font-size: .9rem; }
+.community form { padding: 1rem; border: 1px solid #393a41; border-radius: 12px; background: #101116; }
+.community textarea,.community input { background: transparent; border: none; color: white; width: 100%; box-sizing: border-box; padding: .6rem; font-family: inherit; font-size: 16px; line-height: 1.6; }
+.community textarea { resize: vertical; line-height: 1.65; }
+.community input { border-bottom: 1px solid #444; }
+.community .primary { color: #101116; background: #fafafa; padding: .5rem 1rem; border-radius: 24px; font-weight: 600; }
+.community details { font-size: 13px; }
+.community #notice { margin: 1rem 0; color: #eee; }
+.community .comment { border-top: 1px solid #292a30; padding: 1.4rem 0; scroll-margin-top: 2rem; }
+.community .comment:target { background: #15161c; }
+.community time { margin-left: auto; font-size: .8rem; }
+.community .context { display: block; color: #aaa; border-left: 2px solid #555; padding-left: .75rem; margin-top: 1rem; text-decoration: none; }
+.community .message { font-size: 1rem; margin: .8rem 0; color: #dedee2; white-space: pre-wrap; }
+.community blockquote { font-size: inherit; color: #aaa; border-color: #777; }
+.community pre,.community code { background: #23242a; }
+.community pre { padding: .8rem; overflow: auto; }
+.community img { display: block; max-width: min(100%, 320px); max-height: 340px; margin: 1rem 0; }
+@media(max-width: 520px) {
+  .community .actions button span { display: none; }
+  .community .bar { gap: .35rem; }
+  .community form { padding: .65rem; }
+  .community .actions { font-size: 13px; }
+}

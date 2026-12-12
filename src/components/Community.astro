@@ -1,0 +1,52 @@
+---
+import '../styles/community.css';
+---
+<section class="community" id="discussion" aria-label="文章互动">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="thumb" viewBox="0 0 24 24"><path d="M7 10v11H3V10h4l5-8c2 0 3 1 3 3l-1 4h5a2 2 0 0 1 2 2.5l-2 8A2 2 0 0 1 17 21H7"/></symbol>
+    <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z"/></symbol>
+    <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  </svg>
+  <div class="bar actions">
+    <div id="post-votes" class="bar"></div>
+    <span id="reads"></span>
+    <span class="grow"></span>
+    <button id="save" title="收藏到此浏览器" aria-label="收藏"><svg><use href="#bookmark"/></svg><span>收藏</span></button>
+    <button id="share-post" title="分享" aria-label="分享"><svg><use href="#share"/></svg><span>分享</span></button>
+    <button id="copy-post" title="复制链接" aria-label="复制链接"><svg><use href="#copy"/></svg></button>
+  </div>
+  <div class="bar heading">
+    <h2>评论 <small id="count"></small></h2>
+    <span class="grow"></span>
+    <button id="new" aria-pressed="true">最新</button>
+    <button id="hot" aria-pressed="false">最热</button>
+  </div>
+  <form id="composer" hidden>
+    <div id="replying" hidden><span></span> <button type="button">取消回复</button></div>
+    <textarea required maxlength="4000" rows="4" aria-label="评论内容" placeholder="写下你的想法…"></textarea>
+    <div class="bar">
+      <button type="button" id="attach">＋ 图片</button>
+      <input type="file" accept="image/jpeg,image/png,image/webp" hidden />
+      <button type="button" id="preview-toggle">预览</button>
+      <span class="grow"></span>
+      <button class="primary" type="submit">匿名发布</button>
+    </div>
+    <div id="attachment" hidden><img alt="待上传图片" /><button type="button">移除</button></div>
+    <details>
+      <summary>Markdown 语法</summary>
+      <p>**粗体**　*斜体*　[链接](https://…)　`行内代码`</p>
+      <p>用 &gt; 开头引用文字，用单独一行的 ``` 包围代码块。</p>
+    </details>
+    <details id="notify" hidden>
+      <summary>有回复时邮件通知我</summary>
+      <input type="email" placeholder="邮箱（选填，不公开）" aria-label="回复通知邮箱" maxlength="254"/>
+      <p>填写后将通过 Resend 发送确认邮件。仅用于本条评论的回复提醒，可随时退订。</p>
+    </details>
+  </form>
+  <div id="notice" role="status"></div>
+  <div id="threads">正在加载评论…</div>
+</section>
+<script>
+  import '../scripts/community.js';
+</script>

@@ -1,0 +1,9 @@
+{
+  "name": "blackhong-blog",
+  "main": "index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "../dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "blackhong-community", "migrations_dir": "../migrations", "database_id": "88feaeaa-57e4-4797-ba55-5e42c19c233d" }
+  ]
+}

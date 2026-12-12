@@ -47,6 +47,10 @@ const formatDate = (date: Date) =>
         </div>
       </section>
 
+      <details class="saved">
+        <summary>我的收藏 · <span id="saved-count">0</span></summary>
+        <div id="saved-list"></div>
+      </details>
       <section class="articles" aria-label="All essays">
         {posts.map((post, index) => (
           <article class="essay">
@@ -319,4 +323,27 @@ const formatDate = (date: Date) =>
       padding: 4rem 0;
     }
   }
+</style>
+<script>
+  function saved() {
+    const list = document.querySelector('#saved-list')!;
+    list.replaceChildren();
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('.essay-link')) {
+      if (!localStorage.getItem('saved:' + link.pathname)) continue;
+      const item = document.createElement('a');
+      item.href = link.href;
+      item.textContent = link.querySelector('h2')!.textContent;
+      list.append(item);
+    }
+    document.querySelector('#saved-count')!.textContent = String(list.childElementCount);
+    if (!list.childElementCount) list.textContent = '在文章末尾点击收藏，即可保存到此浏览器。';
+  }
+  window.addEventListener('pageshow', saved);
+  window.addEventListener('storage', saved);
+</script>
+<style>
+  .saved { max-width: 1000px; margin: 1rem auto; color: #aaaab6; font-size: .85rem; }
+  .saved summary { cursor: pointer; }
+  #saved-list { padding: .75rem 0; }
+  #saved-list :global(a) { display: block; color: white; padding: .3rem 0; }
 </style>

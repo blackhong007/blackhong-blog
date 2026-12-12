@@ -1,0 +1,25 @@
+---
+import PrivatePage from '../layouts/PrivatePage.astro';
+---
+<PrivatePage title="博客管理">
+  <form id="login">
+    <label>管理密钥<input type="password" required autocomplete="current-password" /></label>
+    <button type="submit">登录</button>
+  </form>
+  <section id="dashboard" hidden>
+    <div class="bar">
+      <h2>全站概览</h2><span class="grow"></span>
+      <button id="refresh">刷新</button><button id="logout">退出登录</button>
+    </div>
+    <p id="metrics"></p>
+    <div id="stats"></div>
+    <div class="bar heading">
+      <h2>评论管理</h2><span class="grow"></span>
+      <button id="prev">上一页</button><button id="next">下一页</button>
+    </div>
+    <div id="list"></div>
+  </section>
+</PrivatePage>
+<script>
+  import '../scripts/admin.js';
+</script>

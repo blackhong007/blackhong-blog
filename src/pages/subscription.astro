@@ -1,0 +1,25 @@
+---
+import PrivatePage from '../layouts/PrivatePage.astro';
+---
+<PrivatePage title="回复邮件通知">
+  <p>确认后，当有人回复这条评论时，你会收到邮件提醒。</p>
+  <div class="bar">
+    <button class="primary">确认订阅</button>
+    <button>取消订阅并删除邮箱</button>
+  </div>
+</PrivatePage>
+<script>
+  import { api } from '../scripts/api.js';
+  const token = location.hash.slice(1);
+  history.replaceState(null, '', location.pathname);
+  const status = document.querySelector('#status')!;
+  document.querySelectorAll('main button').forEach((control,index) => {
+    control.addEventListener('click', async () => {
+      try {
+        await api('subscription', { token, confirm: index === 0 });
+        status.textContent = index === 0 ? '订阅成功' : '已退订并删除邮箱';
+        if (index) control.parentElement!.hidden = true;
+      } catch (error) { status.textContent = (error as Error).message; }
+    });
+  });
+</script>
