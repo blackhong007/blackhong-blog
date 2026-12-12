@@ -1,4 +1,4 @@
-import essays from '../../dist/essays.json' with { type: 'json' };
+import essays from '../../dist/essays.json';
 import { handle } from '../../worker/community.js';
 
 export function onRequest(context) {
